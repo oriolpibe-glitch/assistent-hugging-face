@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot con Hugging Face</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Panel de configuración -->
+        <div class="config-panel" id="configPanel">
+            <div class="config-header">
+                <h2><i class="fas fa-cog"></i> Configuración</h2>
+                <button class="close-btn" id="closeConfig">&times;</button>
+            </div>
+            
+            <div class="config-body">
+                <div class="api-key-section">
+                    <label for="apiKey">
+                        <i class="fas fa-key"></i> API Key de Hugging Face
+                    </label>
+                    <div class="input-group">
+                        <input type="password" id="apiKey" placeholder="hf_xxxxxxxxxxxxxxxxxxxx">
+                        <button id="toggleKey" class="eye-btn">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <p class="help-text">
+                        Obtén tu API key en 
+                        <a href="https://huggingface.co/settings/tokens" target="_blank">
+                            huggingface.co/settings/tokens
+                        </a>
+                    </p>
+                </div>
+                
+                <div class="model-section">
+                    <label for="modelSelect">
+                        <i class="fas fa-brain"></i> Seleccionar Modelo
+                    </label>
+                    <select id="modelSelect">
+                        <option value="microsoft/DialoGPT-medium">DialoGPT-medium (Chatbot)</option>
+                        <option value="microsoft/DialoGPT-large">DialoGPT-large</option>
+                        <option value="google/flan-t5-base">FLAN-T5 (Instructivo)</option>
+                        <option value="facebook/blenderbot-400M-distill">BlenderBot (Empático)</option>
+                        <option value="gpt2">GPT-2 (Básico)</option>
+                    </select>
+                </div>
+                
+                <div class="config-buttons">
+                    <button id="saveConfig" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar Configuración
+                    </button>
+                    <button id="clearChat" class="btn btn-secondary">
+                        <i class="fas fa-trash"></i> Limpiar Chat
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Chat principal -->
+        <div class="chat-container">
+            <!-- Encabezado -->
+            <div class="chat-header">
+                <div class="header-left">
+                    <button id="configBtn" class="icon-btn">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <h1><i class="fas fa-robot"></i> Chatbot HF</h1>
+                </div>
+                <div class="header-right">
+                    <span id="status" class="status offline">
+                        <i class="fas fa-circle"></i> Desconectado
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Área de mensajes -->
+            <div class="chat-messages" id="chatMessages">
+                <!-- Mensajes aparecerán aquí -->
+                <div class="welcome-message">
+                    <div class="message bot">
+                        <div class="message-content">
+                            <strong>🤖 Chatbot:</strong> ¡Hola! Soy un chatbot impulsado por Hugging Face. 
+                            Primero, haz clic en el botón <i class="fas fa-cog"></i> para configurar tu API key.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Área de entrada -->
+            <div class="chat-input-area">
+                <div class="input-container">
+                    <input type="text" id="userInput" placeholder="Escribe tu mensaje aquí..." disabled>
+                    <button id="sendBtn" class="send-btn" disabled>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="input-footer">
+                    <span>Presiona Enter para enviar</span>
+                    <span id="modelInfo">Modelo: No configurado</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Procesando...</p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
